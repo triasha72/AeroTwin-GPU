@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aerotwin-gpu"
+version = "0.1.0"
+description = "Research scaffold for reliable, GPU-accelerated scientific ML for fluid dynamics"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = {text = "Apache-2.0"}
+authors = [{name = "Triasha Sarkar"}]
+dependencies = []
+
+[project.optional-dependencies]
+config = ["hydra-core>=1.3,<1.4"]
+data = ["h5py>=3.11,<4", "numpy>=1.26,<3"]
+
+[project.scripts]
+aerotwin = "aerotwin.cli:main"
+aerotwin-experiment = "aerotwin.experiment:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1", "mypy>=1.13,<2", "hydra-core>=1.3,<1.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"aerotwin.configs" = ["*.yaml", "*/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["gpu: requires a CUDA-enabled NVIDIA GPU"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/aerotwin"]

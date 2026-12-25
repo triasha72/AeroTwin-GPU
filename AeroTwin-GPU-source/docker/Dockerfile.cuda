@@ -1,0 +1,16 @@
+# Choose a CUDA version compatible with the remote host driver.
+FROM nvidia/cuda:12.4.1-devel-ubuntu22.04
+RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ \
+    && rm -rf /var/lib/apt/lists/*
+# Ubuntu 22.04 provides CMake 3.22; install a newer CMake from the official
+# Python package registry for the declared minimum.
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pip \
+    && python3 -m pip install --no-cache-dir "cmake>=3.24,<4" \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY csrc ./csrc
+ARG CUDA_ARCHITECTURES=80
+RUN cmake -S csrc -B build/cuda -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CUDA_ARCHITECTURES=${CUDA_ARCHITECTURES} && cmake --build build/cuda
+USER 65534:65534
+CMD ["./build/cuda/stencil_check"]

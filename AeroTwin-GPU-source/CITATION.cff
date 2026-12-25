@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the following metadata."
+title: "AeroTwin-GPU: Scientific ML and GPU performance research scaffold"
+type: software
+authors:
+  - family-names: Sarkar
+    given-names: Triasha
+version: 0.1.0
+license: Apache-2.0
+repository-code: https://github.com/triasha72/AeroTwin-GPU
+keywords:
+  - scientific machine learning
+  - computational fluid dynamics
+  - CUDA
+  - neural operators

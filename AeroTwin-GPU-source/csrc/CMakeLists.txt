@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.24)
+project(aerotwin_cuda LANGUAGES CXX CUDA)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CUDA_STANDARD 17)
+add_executable(stencil_check kernels/stencil.cu)
+enable_testing()
+add_test(NAME stencil_correctness COMMAND stencil_check)
