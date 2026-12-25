@@ -6,7 +6,10 @@ The CPU reference uses [y][x] arrays, uniform periodic grids, positive grid
 spacing and second-order centered differences. Manufactured solutions separate
 numerical correctness from model accuracy. The metric validates shape and
 finite input and explicitly rejects zero-norm reference targets. Splits operate
-on simulation IDs, not frames. Hydra wraps only the smoke experiment.
+on simulation IDs, not frames. Hydra wraps only the smoke experiment. M1 adds an HDF5 metadata inspector,
+explicit axis mapping, SHA-256 source manifest, streaming finite/time checks,
+group-disjoint splits and train-only normalization. Real PDEBench shards have
+not been inspected or evaluated yet; no windows or model loader are implemented.
 
 The CUDA executable uses the same mathematical stencil in row-major FP64.
 It is a standalone prototype; it is not connected to training, and numerical

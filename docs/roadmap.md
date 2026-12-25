@@ -3,7 +3,7 @@
 | Milestone | Deliverable / exit criterion |
 |---|---|
 | M0 foundational scaffold | CPU smoke, tests, CI, docs; committed dependency lockfile |
-| M1 data and baselines | Verified subset manifest; deterministic disjoint windows; persistence benchmark |
+| M1 data and baselines | Manifest, validation, split and normalization implemented on synthetic fixtures; real shard, windowing and persistence remain pending |
 | M2 FNO | Implement spectral layer; train several seeds; evaluate held-out trajectories and rollout |
 | M3 physics | Validate derivatives and loss; physical residual versus data-error ablation |
 | M4 native CUDA | Compile/test correctness prototype; sanitizer; CPU/GPU shared fixture; optional autograd extension |

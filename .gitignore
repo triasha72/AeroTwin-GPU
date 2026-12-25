@@ -22,3 +22,4 @@ checkpoints/
 *.pth
 *.nsys-rep
 *.ncu-rep
+data/local-spec.json

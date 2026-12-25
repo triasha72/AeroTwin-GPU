@@ -9,7 +9,8 @@ reliably under distribution shift, and whether their physics computations can
 be accelerated without sacrificing numerical accuracy.
 
 > Status: v0.1.0 starter. CPU numerical verification and group-disjoint splitting
-> are implemented. Neural networks, PDEBench ingestion, GPU performance
+> are implemented. The M1 HDF5 pipeline is implemented and tested on synthetic fixtures. Neural networks,
+real PDEBench validation, GPU performance
 > measurements and multi-GPU training are future milestones. No claimed ML
 > accuracy, speedup, production readiness or NVIDIA affiliation.
 
@@ -19,12 +20,12 @@ Install [uv](https://docs.astral.sh/uv/) and Git, then:
 
 ```sh
 uv python install 3.11
-uv sync --locked --extra config
-uv run aerotwin --grid 32
-uv run aerotwin-experiment numerics.grid=64
-uv run pytest
-uv run ruff check .
-uv run mypy
+uv sync --locked --extra config --extra data
+uv run --no-sync aerotwin --grid 32
+uv run --no-sync aerotwin-experiment numerics.grid=64
+uv run --no-sync pytest
+uv run --no-sync ruff check .
+uv run --no-sync mypy
 ```
 
 The first command-line experiment evaluates a centered periodic Laplacian
@@ -46,7 +47,7 @@ for reproducible installation; update it intentionally with `uv lock`.
 | Milestone | Status | Evidence gate |
 |---|---|---|
 | M0: Engineering foundation | Starter implemented | Local tests, reviewed CI/config |
-| M1: Scientific data | Split primitive implemented | Verified dataset manifest and held-out trajectories |
+| M1: Scientific data | Pipeline tested on synthetic HDF5 | Real shard manifest and held-out trajectories pending |
 | M2: FNO and persistence baseline | Planned | Reproducible field and rollout errors |
 | M3: Physics-constrained training | Planned | Residual/accuracy ablation |
 | M4: CUDA stencil | Correctness prototype, untested on GPU | CPU/GPU agreement and sanitizer checks |

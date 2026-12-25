@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "id": "shard-0",
+      "path": "ns_incom_inhom_2d_512-0.h5",
+      "source_url": "https://darus.uni-stuttgart.de/api/access/datafile/133280",
+      "version": "REPLACE: verified dataset version",
+      "license": "REPLACE: verified file license",
+      "field_key": "velocity",
+      "axes": ["b", "t", "x", "y", "c"],
+      "channels": ["u", "v"],
+      "units": ["REPLACE: verified units", "REPLACE: verified units"],
+      "boundary_conditions": "REPLACE: verified boundary description",
+      "time_description": "REPLACE: verified temporal sampling",
+      "time_key": "t",
+      "completion_attribute": "latestIndex",
+      "group_ids": ["REPLACE: one entry per verified independent/related simulation"]
+    }
+  ]
+}

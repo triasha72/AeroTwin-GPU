@@ -16,3 +16,11 @@ prediction accuracy or GPU performance results. No PDEBench files or trained
 models were downloaded. CUDA compilation/execution, Docker builds, macOS,
 Python 3.11, and GitHub Actions have not been verified locally. No GPU
 resources were purchased.
+
+## M1 branch verification
+
+Linux CPU, Python 3.12: 20 pytest tests (3 subtests) passed, strict mypy and
+Ruff passed. The HDF5 tests use generated fixtures only, including non-square
+axes, correlated groups, duplicate sources, train-only statistics, corrupted
+files and timestamp/completion checks. No real PDEBench values or GPU
+performance were measured.
